@@ -64,6 +64,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#f9f6f2", colorScheme: "light" };
 
+/* Site name for Google results: the short brand shown above the title. */
+const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    url: site.url,
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
     const structuredData = {
         "@context": "https://schema.org",
@@ -95,6 +103,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </head>
             <body className="m-0 overflow-x-clip bg-paper font-body text-base leading-normal text-ink sm:text-lg [&_*:focus-visible]:outline-3 [&_*:focus-visible]:outline-focus [&_*:focus-visible]:outline-offset-4">
                 <JsonLd data={structuredData} />
+                <JsonLd data={websiteJsonLd} />
                 <Navbar />
                 <div className="mx-auto min-h-[calc(100svh-var(--header-height))] w-full max-w-7xl">
                     {children}
