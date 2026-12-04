@@ -1,9 +1,10 @@
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 
 import { NextResponse } from "next/server";
 
 import { contactSchema } from "@/lib/contact-schema";
 import { appendContactSubmission, FormResponseStorageError } from "@/lib/google-integrations";
+import { contactFingerprint } from "@/lib/contact-fingerprint";
 import { checkContactRateLimit } from "@/lib/rate-limit";
 import { requestHostname, verifyTurnstile } from "@/lib/turnstile";
 
@@ -55,7 +56,7 @@ export async function POST(request: Request) {
 
     const clientIp = getTrustedClientIp(request);
     const rateIdentifier = clientIp ?? request.headers.get("user-agent") ?? "unknown";
-    const rateKey = createHash("sha256").update(rateIdentifier).digest("hex");
+    const rateKey = contactFingerprint(rateIdentifier);
     try {
         const limit = await checkContactRateLimit(rateKey);
         if (!limit.success) {

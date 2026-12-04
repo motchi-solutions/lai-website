@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
     verifyTurnstile: vi.fn(),
 }));
 
+vi.mock("server-only", () => ({}));
 vi.mock("@/lib/google-integrations", () => ({
     appendContactSubmission: mocks.appendContactSubmission,
     FormResponseStorageError: class FormResponseStorageError extends Error {},
