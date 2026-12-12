@@ -105,7 +105,9 @@ export default function PrivacyPolicyPage() {
                         <li>
                             <strong>Cloudflare Turnstile</strong> checks that a form submission
                             comes from a person and not a bot. It runs in your browser while you use
-                            the form and shares browser and connection details with Cloudflare.{" "}
+                            the form and shares browser and connection details with Cloudflare. When
+                            you submit, our server also sends the token and your IP address to
+                            Cloudflare to confirm it is valid.{" "}
                             <ExternalLink href="https://www.cloudflare.com/turnstile-privacy-policy/">
                                 Turnstile privacy policy
                             </ExternalLink>
@@ -135,7 +137,11 @@ export default function PrivacyPolicyPage() {
                             .
                         </li>
                     </ul>
-                    <p>We do not share your enquiry with anyone else unless the law requires it.</p>
+                    <p>
+                        These providers may process information outside Canada, including in the
+                        United States. We do not share your enquiry with anyone else unless the law
+                        requires it.
+                    </p>
                 </Block>
 
                 <Block heading="Cookies and saved files">
