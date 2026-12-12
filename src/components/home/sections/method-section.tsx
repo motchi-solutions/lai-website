@@ -11,7 +11,7 @@ export function MethodSection() {
             >
                 <Image
                     className="order-2 h-auto w-full max-w-sm justify-self-center md:max-w-md lg:order-1 lg:max-w-lg"
-                    src="/images/method-drinks.png"
+                    src="/images/method-drinks-v2.png"
                     alt="Three Lai drinks: a matcha latte, an iced red refresher and a cream-topped cold brew"
                     width={600}
                     height={776}

@@ -6,19 +6,19 @@ import { displayTitle, lede, section, sectionInner } from "../shared/section-sty
 // Order follows the Draft 3 grid. Every photo is a 3:4 crop (see the figure's aspect ratio).
 const eventImages = [
     {
-        src: "/images/showcase/event-barista.jpg",
+        src: "/images/showcase/event-barista-v2.jpg",
         alt: "Two baristas pouring drinks at the Booch and Cold Brew taps at an event",
     },
     {
-        src: "/images/showcase/event-feature.jpg",
+        src: "/images/showcase/event-feature-v2.jpg",
         alt: "Guests seated around a table in a bright loft with draped fabric and flower arrangements",
     },
     {
-        src: "/images/showcase/event-coffee.jpg",
+        src: "/images/showcase/event-coffee-v2.jpg",
         alt: "A guest in a patterned sweatshirt holding a foam-topped iced drink",
     },
     {
-        src: "/images/showcase/event-service.jpg",
+        src: "/images/showcase/event-service-v2.jpg",
         alt: "A table of pastries and cookies in a sunlit loft with white beams and draped fabric",
     },
 ];

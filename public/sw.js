@@ -1,4 +1,4 @@
-const CACHE = "lai-shell-v5";
+const CACHE = "lai-shell-v6";
 const SHELL = [
     "/",
     "/manifest.webmanifest",
@@ -39,21 +39,36 @@ self.addEventListener("fetch", (event) => {
     }
 
     if (["font", "image", "script", "style"].includes(event.request.destination)) {
+        // Files under /_next/static have a content hash in their name, so a cached
+        // copy can never be out of date. Everything else (photos, /_next/image,
+        // other assets) keeps its URL when its content changes, so ask the network
+        // first and use the cache only when offline. Cache-first here once kept
+        // showing replaced photos.
         event.respondWith(
-            caches.match(event.request).then(
-                (cached) =>
-                    cached ||
-                    fetch(event.request).then((response) => {
-                        if (response.ok && response.type === "basic") {
-                            event.waitUntil(
-                                caches
-                                    .open(CACHE)
-                                    .then((cache) => cache.put(event.request, response.clone())),
-                            );
-                        }
-                        return response;
-                    }),
-            ),
+            url.pathname.startsWith("/_next/static/") ? cacheFirst(event) : networkFirst(event),
         );
     }
 });
+
+function store(event, response) {
+    if (response.ok && response.type === "basic") {
+        // Clone now: once the response is handed to the page its body is used up.
+        const copy = response.clone();
+        event.waitUntil(caches.open(CACHE).then((cache) => cache.put(event.request, copy)));
+    }
+    return response;
+}
+
+function cacheFirst(event) {
+    return caches
+        .match(event.request)
+        .then(
+            (cached) => cached || fetch(event.request).then((response) => store(event, response)),
+        );
+}
+
+function networkFirst(event) {
+    return fetch(event.request)
+        .then((response) => store(event, response))
+        .catch(() => caches.match(event.request).then((cached) => cached || Response.error()));
+}

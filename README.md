@@ -97,7 +97,7 @@ Successful submissions and expected bot rejections are not logged. Unexpected Tu
 - When local OIDC expires: refresh `.env.development.local` with `npx vercel env pull .env.development.local --yes`, then restart the development server.
 - Quarterly: update dependencies deliberately, rotate the Turnstile secret and Upstash token when required by policy, remove obsolete Vercel deployments/environment variables, and recheck least-privilege access to the Sheet and service account.
 
-`public/sw.js` is the PWA service worker. It is registered only in production, caches the application shell and same-origin static assets, uses the network first for page navigation, and deliberately excludes `/api/*` so contact requests and responses are never cached.
+`public/sw.js` is the PWA service worker. It is registered only in production and caches the application shell. Page navigation and photos go to the network first and use the cache only when offline; content-hashed `/_next/static/` files are cache-first. It deliberately excludes `/api/*` so contact requests and responses are never cached.
 
 ## Git workflow
 

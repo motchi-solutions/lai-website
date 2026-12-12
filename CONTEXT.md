@@ -28,6 +28,7 @@ Read this with [AGENTS.md](AGENTS.md) before every task. This file holds the rul
 - Spam protection: Cloudflare Turnstile. Server check in `src/lib/turnstile.ts`, client hook in `src/lib/use-turnstile.ts`. Needs `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`.
 - Contact form settings are listed in [README.md](README.md). Local Google Sheets writes need a Vercel development OIDC token (`npx vercel env pull`). That is a network action, so ask first.
 - Images in `public/images` are supplied by Lai. Do not replace them with stock or generated images.
+- When a photo changes, give the new file a new name (for example `hero-drinks-v2.png`) and delete the old one. Next.js, Vercel and browsers cache optimized images by URL for hours, so a replacement under the same name keeps showing the old picture.
 - The footer credit links to Motchi with tracking tags: `https://www.motchi.ca/websites?utm_source=<client>&utm_medium=referral&utm_campaign=client-footer`. Keep this format if you change the footer.
 
 ## Design skills
