@@ -1,4 +1,4 @@
-const CACHE = "lai-shell-v4";
+const CACHE = "lai-shell-v5";
 const SHELL = [
     "/",
     "/manifest.webmanifest",
