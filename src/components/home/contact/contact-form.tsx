@@ -121,7 +121,21 @@ export function ContactForm() {
 
         setPending(true);
         try {
-            const captchaToken = await getTurnstileToken();
+            // A failure here is the spam check (not configured, blocked or failed), not the
+            // network, so it gets its own code. This makes a missing local site key obvious.
+            let captchaToken: string;
+            try {
+                captchaToken = await getTurnstileToken();
+            } catch {
+                setStatus({
+                    type: "error",
+                    message:
+                        "We could not run the spam check. Reload the page and try again, or turn off any content blocker for this site.",
+                    errorCode: "CONTACT_SPAM_CHECK",
+                });
+                requestAnimationFrame(() => document.getElementById("form-status")?.focus());
+                return;
+            }
             const { response, result } = await submit(payload, captchaToken);
 
             if (!response.ok) {
