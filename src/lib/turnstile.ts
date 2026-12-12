@@ -79,8 +79,3 @@ export async function verifyTurnstile(
 export function requestHostname(request: Request): string {
     return new URL(request.url).hostname;
 }
-
-/** First address in x-forwarded-for (set by Vercel), if any. */
-export function requestIp(request: Request): string | undefined {
-    return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || undefined;
-}

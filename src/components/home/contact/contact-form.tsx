@@ -1,6 +1,7 @@
 "use client";
 
 import { ChangeEvent, FocusEvent, FormEvent, useState } from "react";
+import Link from "next/link";
 
 import { contactSchema, type ContactPayload } from "@/lib/contact-schema";
 import { useTurnstile } from "@/lib/use-turnstile";
@@ -285,13 +286,17 @@ export function ContactForm() {
             </button>
             <div ref={turnstileContainer} />
             <p className="text-xs text-slate-600">
-                This form uses Cloudflare Turnstile to block spam. See the{" "}
+                This form uses Cloudflare Turnstile to block spam (see the{" "}
                 <a
                     className="underline"
                     href="https://www.cloudflare.com/turnstile-privacy-policy/"
                 >
                     Turnstile privacy policy
                 </a>
+                ). Read how we handle your details in our{" "}
+                <Link className="underline" href="/privacy-policy">
+                    privacy policy
+                </Link>
                 .
             </p>
         </form>

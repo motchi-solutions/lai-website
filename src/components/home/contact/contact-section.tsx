@@ -11,7 +11,7 @@ export function ContactSection() {
             aria-labelledby="contact-title"
         >
             <div
-                className={`${sectionInner} relative z-2 grid items-start gap-10 lg:min-h-144 lg:grid-cols-2 lg:gap-16`}
+                className={`${sectionInner} relative z-2 grid items-start gap-10 lg:min-h-144 lg:grid-cols-2 lg:gap-16 lg:pb-16`}
             >
                 <div className="min-w-0">
                     <h2
