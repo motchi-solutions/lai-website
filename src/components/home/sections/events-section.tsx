@@ -3,7 +3,7 @@ import Image from "next/image";
 import { AnimatedSection } from "../shared/animated-section";
 import { displayTitle, lede, section, sectionInner } from "../shared/section-styles";
 
-// Order follows the Draft 3 grid: two tall photos on top, two short wide crops below.
+// Order follows the Draft 3 grid. Every photo is a 3:4 crop (see the figure's aspect ratio).
 const eventImages = [
     {
         src: "/images/showcase/event-barista.jpg",
@@ -15,11 +15,11 @@ const eventImages = [
     },
     {
         src: "/images/showcase/event-coffee.jpg",
-        alt: "Close-up of a patterned sweatshirt with a foam-topped drink held just below",
+        alt: "A guest in a patterned sweatshirt holding a foam-topped iced drink",
     },
     {
         src: "/images/showcase/event-service.jpg",
-        alt: "White painted beams, a pillar and draped fabric with a paper lantern in a sunlit loft",
+        alt: "A table of pastries and cookies in a sunlit loft with white beams and draped fabric",
     },
 ];
 
@@ -45,11 +45,11 @@ export function EventsSection() {
                     </p>
                 </div>
                 <div
-                    className="-mx-5 grid grid-cols-2 grid-rows-[15rem_8rem] gap-3 bg-mist p-3 sm:mx-0 sm:grid-rows-[18rem_9rem] md:grid-rows-[20rem_10rem] lg:col-span-3 lg:h-144 lg:grid-rows-[minmax(0,2.55fr)_minmax(0,1fr)] lg:gap-4 lg:p-4"
+                    className="-mx-5 grid grid-cols-2 gap-3 bg-mist p-3 sm:mx-0 lg:col-span-3 lg:gap-4 lg:p-4"
                     aria-label="A selection of Lai catered events"
                 >
                     {eventImages.map((image) => (
-                        <figure className="relative m-0 min-h-0 overflow-hidden" key={image.src}>
+                        <figure className="relative m-0 aspect-3/4 overflow-hidden" key={image.src}>
                             <Image
                                 src={image.src}
                                 alt={image.alt}
