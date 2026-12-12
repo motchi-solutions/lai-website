@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Squash } from "hamburger-react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const navigation = [
     { href: "#mission", label: "Our mission" },
@@ -15,6 +17,7 @@ export function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [activeSection, setActiveSection] = useState("mission");
     const animationFrame = useRef<number | null>(null);
+    const pathname = usePathname();
 
     useEffect(() => {
         function handleEscape(event: KeyboardEvent) {
@@ -24,6 +27,9 @@ export function Navbar() {
         return () => document.removeEventListener("keydown", handleEscape);
     }, []);
 
+    // The navbar lives in the root layout, so it survives route changes. Look for the sections
+    // again whenever the page changes, otherwise arriving from /privacy-policy finds none and
+    // the highlight never follows the scroll.
     useEffect(() => {
         const sections = navigation
             .map(({ href }) => document.querySelector<HTMLElement>(href))
@@ -37,7 +43,8 @@ export function Navbar() {
                 if (section.offsetTop <= marker) currentSection = section.id;
             }
 
-            setActiveSection(currentSection);
+            // No section on this page (for example the privacy policy): highlight nothing.
+            setActiveSection(sections.length > 0 ? currentSection : "");
             animationFrame.current = null;
         }
 
@@ -54,17 +61,22 @@ export function Navbar() {
         return () => {
             window.removeEventListener("scroll", scheduleUpdate);
             window.removeEventListener("resize", scheduleUpdate);
-            if (animationFrame.current !== null)
+            if (animationFrame.current !== null) {
                 window.cancelAnimationFrame(animationFrame.current);
+                animationFrame.current = null;
+            }
         };
-    }, []);
+    }, [pathname]);
 
     function handleNavigation(event: MouseEvent<HTMLAnchorElement>, sectionId: string) {
+        const target = document.getElementById(sectionId);
+        setIsOpen(false);
+        // Off the home page there is nothing to scroll to: let the link go to /#section.
+        if (!target) return;
         event.preventDefault();
         setActiveSection(sectionId);
-        setIsOpen(false);
 
-        document.getElementById(sectionId)?.scrollIntoView({
+        target.scrollIntoView({
             behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
                 ? "auto"
                 : "smooth",
@@ -81,9 +93,9 @@ export function Navbar() {
             >
                 Skip to main content
             </a>
-            <a
+            <Link
                 className="grid size-12 shrink-0 place-items-center p-1 no-underline sm:size-14 lg:size-[calc(var(--header-height)-1.5rem)] lg:p-0.5"
-                href="#mission"
+                href="/#mission"
                 aria-label="Lai home"
                 onClick={(event) => handleNavigation(event, "mission")}
             >
@@ -96,7 +108,7 @@ export function Navbar() {
                     sizes="(max-width: 1024px) 56px, 128px"
                     className="block h-auto w-full"
                 />
-            </a>
+            </Link>
             <nav className="hidden w-full max-w-5xl pl-16 lg:block" aria-label="Primary navigation">
                 <ul className="mt-3 flex list-none justify-between border-t border-nav/60 pt-0 pl-32">
                     {navigation.map((item) => (
@@ -105,7 +117,7 @@ export function Navbar() {
                                 className={`-mt-1 block text-base no-underline transition duration-300 hover:text-ink xl:text-lg ${
                                     activeSection === item.href.slice(1) ? "text-ink" : "text-nav"
                                 }`}
-                                href={item.href}
+                                href={`/${item.href}`}
                                 aria-current={
                                     activeSection === item.href.slice(1) ? "location" : undefined
                                 }
@@ -153,7 +165,7 @@ export function Navbar() {
                                         ? "translate-x-1 text-ink"
                                         : "text-nav"
                                 }`}
-                                href={item.href}
+                                href={`/${item.href}`}
                                 aria-current={
                                     activeSection === item.href.slice(1) ? "location" : undefined
                                 }

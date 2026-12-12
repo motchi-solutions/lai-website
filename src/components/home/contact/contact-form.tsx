@@ -1,6 +1,7 @@
 "use client";
 
 import { ChangeEvent, FocusEvent, FormEvent, useState } from "react";
+import Link from "next/link";
 
 import { contactSchema, type ContactPayload } from "@/lib/contact-schema";
 import { useTurnstile } from "@/lib/use-turnstile";
@@ -120,7 +121,21 @@ export function ContactForm() {
 
         setPending(true);
         try {
-            const captchaToken = await getTurnstileToken();
+            // A failure here is the spam check (not configured, blocked or failed), not the
+            // network, so it gets its own code. This makes a missing local site key obvious.
+            let captchaToken: string;
+            try {
+                captchaToken = await getTurnstileToken();
+            } catch {
+                setStatus({
+                    type: "error",
+                    message:
+                        "We could not run the spam check. Reload the page and try again, or turn off any content blocker for this site.",
+                    errorCode: "CONTACT_SPAM_CHECK",
+                });
+                requestAnimationFrame(() => document.getElementById("form-status")?.focus());
+                return;
+            }
             const { response, result } = await submit(payload, captchaToken);
 
             if (!response.ok) {
@@ -285,13 +300,17 @@ export function ContactForm() {
             </button>
             <div ref={turnstileContainer} />
             <p className="text-xs text-slate-600">
-                This form uses Cloudflare Turnstile to block spam. See the{" "}
+                This form uses Cloudflare Turnstile to block spam (see the{" "}
                 <a
                     className="underline"
                     href="https://www.cloudflare.com/turnstile-privacy-policy/"
                 >
                     Turnstile privacy policy
                 </a>
+                ). Read how we handle your details in our{" "}
+                <Link className="underline" href="/privacy-policy">
+                    privacy policy
+                </Link>
                 .
             </p>
         </form>

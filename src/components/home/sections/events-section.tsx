@@ -1,24 +1,28 @@
+import type { CSSProperties } from "react";
+
 import Image from "next/image";
 
 import { AnimatedSection } from "../shared/animated-section";
 import { displayTitle, lede, section, sectionInner } from "../shared/section-styles";
 
+// Order follows the Draft 3 grid. Every photo is a 3:4 crop (see the figure's aspect ratio).
 const eventImages = [
     {
-        src: "/images/showcase/event-feature.jpg",
-        alt: "Matcha and fruit tea served beside flowers at an event",
-        featured: true,
+        src: "/images/showcase/event-barista-v2.jpg",
+        alt: "Two baristas pouring drinks at the Booch and Cold Brew taps at an event",
     },
     {
-        src: "/images/showcase/event-coffee.jpg",
-        alt: "Freshly brewed iced coffee at a catered event",
+        src: "/images/showcase/event-feature-v2.jpg",
+        alt: "Guests seated around a table in a bright loft with draped fabric and flower arrangements",
     },
-    { src: "/images/showcase/event-barista.jpg", alt: "A barista preparing drinks at an event" },
     {
-        src: "/images/showcase/event-service.jpg",
-        alt: "Lai drinks being served to guests at a catered event",
+        src: "/images/showcase/event-coffee-v2.jpg",
+        alt: "A guest in a patterned sweatshirt holding a foam-topped iced drink",
     },
-    { src: "/images/showcase/event-menu.jpg", alt: "A custom drink menu displayed at an event" },
+    {
+        src: "/images/showcase/event-service-v2.jpg",
+        alt: "A table of pastries and cookies in a sunlit loft with white beams and draped fabric",
+    },
 ];
 
 export function EventsSection() {
@@ -43,24 +47,20 @@ export function EventsSection() {
                     </p>
                 </div>
                 <div
-                    className="-mx-5 grid grid-cols-2 grid-rows-[15rem_9rem_9rem] gap-3 bg-mist p-3 sm:mx-0 sm:grid-rows-[18rem_10rem_10rem] md:grid-rows-[20rem_11rem_11rem] lg:col-span-3 lg:h-144 lg:grid-rows-3 lg:gap-4 lg:p-4"
+                    className="-mx-5 grid grid-cols-2 gap-3 bg-mist p-3 sm:mx-0 lg:col-span-3 lg:gap-4 lg:p-4"
                     aria-label="A selection of Lai catered events"
                 >
                     {eventImages.map((image, index) => (
                         <figure
-                            className={`relative m-0 min-h-0 overflow-hidden ${image.featured ? "col-span-2 lg:col-span-1 lg:row-span-2" : ""}`}
-                            key={`${image.src}-${index}`}
+                            className="reveal-item relative m-0 aspect-3/4 overflow-hidden"
+                            style={{ "--reveal-index": index } as CSSProperties}
+                            key={image.src}
                         >
                             <Image
                                 src={image.src}
                                 alt={image.alt}
                                 fill
-                                loading={image.featured ? "eager" : undefined}
-                                sizes={
-                                    image.featured
-                                        ? "(max-width: 900px) 100vw, (max-width: 1180px) 45vw, 30vw"
-                                        : "(max-width: 900px) 50vw, (max-width: 1180px) 45vw, 22vw"
-                                }
+                                sizes="(max-width: 900px) 50vw, (max-width: 1180px) 45vw, 22vw"
                                 className="object-cover"
                             />
                         </figure>

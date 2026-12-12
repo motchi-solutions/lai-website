@@ -31,7 +31,7 @@ export function HeroSection() {
                 >
                     <Image
                         className="absolute top-0 left-1/2 z-2 h-auto w-[60%] max-w-sm -translate-x-1/2 rounded-full border-4 border-sky-600 sm:max-w-sm lg:left-[30%] lg:w-3/4 lg:translate-x-0"
-                        src="/images/hero-drinks.png"
+                        src="/images/hero-drinks-v2.png"
                         alt=""
                         width={480}
                         height={480}
