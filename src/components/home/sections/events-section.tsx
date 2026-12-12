@@ -15,11 +15,11 @@ const eventImages = [
     },
     {
         src: "/images/showcase/event-coffee.jpg",
-        alt: "A guest holding a cold drink topped with cream foam and a dusting of spice",
+        alt: "Close-up of a patterned sweatshirt with a foam-topped drink held just below",
     },
     {
         src: "/images/showcase/event-service.jpg",
-        alt: "Pastries and cookies on a draped table in a sunlit loft with white beams and hanging fabric",
+        alt: "White painted beams, a pillar and draped fabric with a paper lantern in a sunlit loft",
     },
 ];
 
