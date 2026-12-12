@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import Image from "next/image";
 
 import { AnimatedSection } from "../shared/animated-section";
@@ -48,8 +50,12 @@ export function EventsSection() {
                     className="-mx-5 grid grid-cols-2 gap-3 bg-mist p-3 sm:mx-0 lg:col-span-3 lg:gap-4 lg:p-4"
                     aria-label="A selection of Lai catered events"
                 >
-                    {eventImages.map((image) => (
-                        <figure className="relative m-0 aspect-3/4 overflow-hidden" key={image.src}>
+                    {eventImages.map((image, index) => (
+                        <figure
+                            className="reveal-item relative m-0 aspect-3/4 overflow-hidden"
+                            style={{ "--reveal-index": index } as CSSProperties}
+                            key={image.src}
+                        >
                             <Image
                                 src={image.src}
                                 alt={image.alt}

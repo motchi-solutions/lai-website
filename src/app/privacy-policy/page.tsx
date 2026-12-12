@@ -115,8 +115,9 @@ export default function PrivacyPolicyPage() {
                         </li>
                         <li>
                             <strong>Google Sheets</strong> is where your enquiry is stored after you
-                            send it. The sheet is shared only with the Lai team members who handle
-                            enquiries and with the website&apos;s own service account.{" "}
+                            send it. The sheet is shared with the Lai team members who handle
+                            enquiries. The team at Motchi Solutions, who built the website, can also
+                            see it, but only while the site is being tested.{" "}
                             <ExternalLink href="https://policies.google.com/privacy">
                                 Google privacy policy
                             </ExternalLink>
@@ -150,15 +151,6 @@ export default function PrivacyPolicyPage() {
                         quickly, your browser saves copies of some site files (such as pages and
                         images) on your device. You can clear them in your browser settings at any
                         time.
-                    </p>
-                </Block>
-
-                <Block heading="How long we keep it">
-                    <p>
-                        Enquiries stay in our spreadsheet while we need them to answer you, plan
-                        your event and keep business records, and we delete them when they are no
-                        longer needed. Rate-limit codes expire within 15 minutes. Our providers keep
-                        technical data under their own policies, linked above.
                     </p>
                 </Block>
 

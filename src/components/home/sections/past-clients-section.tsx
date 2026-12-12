@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import Image from "next/image";
 
 import { AnimatedSection } from "../shared/animated-section";
@@ -52,15 +54,18 @@ export function PastClientsSection() {
                         fill
                         sizes="(max-width: 1024px) 100vw, 62vw"
                     />
-                    {logos.map(({ box, ...logo }) => (
+                    {logos.map(({ box, ...logo }, index) => (
                         <Image
                             key={logo.alt}
-                            className="absolute h-auto"
-                            style={{
-                                left: `${box.left}%`,
-                                top: `${box.top}%`,
-                                width: `${box.width}%`,
-                            }}
+                            className="reveal-item absolute h-auto"
+                            style={
+                                {
+                                    left: `${box.left}%`,
+                                    top: `${box.top}%`,
+                                    width: `${box.width}%`,
+                                    "--reveal-index": index + 1,
+                                } as CSSProperties
+                            }
                             src={logo.src}
                             alt={logo.alt}
                             width={logo.width}

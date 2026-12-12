@@ -39,6 +39,7 @@ npm run build
 - `src/components/layout` — site navigation, footer, and service-worker registration
 - `src/lib` — server integrations, validation, and rate limiting (Upstash REST API over plain fetch)
 - `public/images` — optimized source artwork and photography supplied by Lai
+- `public/archive` — unused images kept for later reference (not linked from the site)
 - `public/sw.js` — small network-first offline shell
 
 ## Contact form configuration

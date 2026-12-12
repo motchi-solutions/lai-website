@@ -43,6 +43,22 @@
         opacity: 1;
         transform: translateY(0);
     }
+
+    /* Pieces inside a section (photos, logos, artwork) settle in one after another once the
+       section is visible. Set --reveal-index on the element to choose its place in the order. */
+    .reveal-item {
+        opacity: 0;
+        transform: translateY(1rem) scale(0.97);
+        transition:
+            opacity 600ms ease-out calc(150ms + var(--reveal-index, 0) * 110ms),
+            transform 800ms cubic-bezier(0.22, 1, 0.36, 1)
+                calc(150ms + var(--reveal-index, 0) * 110ms);
+    }
+
+    .is-visible .reveal-item {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

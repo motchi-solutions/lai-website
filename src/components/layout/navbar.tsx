@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Squash } from "hamburger-react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const navigation = [
     { href: "#mission", label: "Our mission" },
@@ -16,6 +17,7 @@ export function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [activeSection, setActiveSection] = useState("mission");
     const animationFrame = useRef<number | null>(null);
+    const pathname = usePathname();
 
     useEffect(() => {
         function handleEscape(event: KeyboardEvent) {
@@ -25,6 +27,9 @@ export function Navbar() {
         return () => document.removeEventListener("keydown", handleEscape);
     }, []);
 
+    // The navbar lives in the root layout, so it survives route changes. Look for the sections
+    // again whenever the page changes, otherwise arriving from /privacy-policy finds none and
+    // the highlight never follows the scroll.
     useEffect(() => {
         const sections = navigation
             .map(({ href }) => document.querySelector<HTMLElement>(href))
@@ -56,10 +61,12 @@ export function Navbar() {
         return () => {
             window.removeEventListener("scroll", scheduleUpdate);
             window.removeEventListener("resize", scheduleUpdate);
-            if (animationFrame.current !== null)
+            if (animationFrame.current !== null) {
                 window.cancelAnimationFrame(animationFrame.current);
+                animationFrame.current = null;
+            }
         };
-    }, []);
+    }, [pathname]);
 
     function handleNavigation(event: MouseEvent<HTMLAnchorElement>, sectionId: string) {
         const target = document.getElementById(sectionId);

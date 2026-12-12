@@ -93,6 +93,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <html
             lang="en"
+            data-scroll-behavior="smooth"
             className="scroll-smooth scroll-pt-[calc(var(--header-height)+0.25rem)] motion-reduce:scroll-auto"
         >
             <head>
