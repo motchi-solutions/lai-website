@@ -37,7 +37,7 @@ npm run build
 - `src/components/home/contact` — contact form and its section wrapper
 - `src/components/home/shared` — shared section animation and presentation constants
 - `src/components/layout` — site navigation, footer, and service-worker registration
-- `src/lib` — server integrations, validation, and rate limiting
+- `src/lib` — server integrations, validation, and rate limiting (Upstash REST API over plain fetch)
 - `public/images` — optimized source artwork and photography supplied by Lai
 - `public/sw.js` — small network-first offline shell
 
