@@ -20,15 +20,15 @@ Node: `26.12.1` (.nvmrc).
 | `@types/react` | dev | `^19.3.3` | `19.3.3` | React types. Keep the major in step with React. |
 | `@typescript/native` | dev | `npm:typescript@^7.0.2` | `7.0.2` | TypeScript 7 native compiler (`tsc`) for type checks. |
 | `@vercel/analytics` | runtime | `2.0.1` | `2.0.1` | Vercel Web Analytics: cookie-free page views on Production only; query strings stripped except utm_* tags (src/lib/analytics.ts). |
-| `@vercel/oidc` | runtime | `4.0.9` | `4.0.9` | Vercel OIDC tokens for keyless access to cloud APIs. |
+| `@vercel/oidc` | runtime | `5.0.2` | `5.0.2` | Vercel OIDC tokens for keyless access to cloud APIs. |
 | `babel-plugin-react-compiler` | dev | `1.0.0` | `1.0.0` | React Compiler (automatic memoization), enabled in next.config. |
-| `eslint-config-next` | dev | `16.4.6` | `16.4.6` | Next.js ESLint rules. Keep the same version as next. |
-| `eslint` | dev | `^10.15.0` | `10.15.0` | Linter. |
-| `googleapis` | runtime | `^190.0.0` | `190.0.0` | Google APIs client (Calendar, Sheets and others). |
+| `eslint-config-next` | dev | `16.5.1` | `16.5.1` | Next.js ESLint rules. Keep the same version as next. |
+| `eslint` | dev | `^10.16.0` | `10.17.0` | Linter. |
+| `googleapis` | runtime | `^191.0.0` | `191.0.0` | Google APIs client (Calendar, Sheets and others). |
 | `hamburger-react` | runtime | `^2.5.2` | `2.5.2` | Animated mobile menu toggle button. |
-| `next` | runtime | `16.4.6` | `16.4.6` | App Router framework: routing, rendering, metadata, builds. Upgrade together with React and eslint-config-next. |
+| `next` | runtime | `16.5.1` | `16.5.1` | App Router framework: routing, rendering, metadata, builds. Upgrade together with React and eslint-config-next. |
 | `postcss` | dev | `^8.5.34` | `8.5.34` | CSS processing pipeline used by Tailwind. |
-| `prettier` | dev | `^3.10.1` | `3.10.1` | Code formatter. |
+| `prettier` | dev | `^3.10.2` | `3.10.2` | Code formatter. |
 | `react-dom` | runtime | `19.3.1` | `19.3.1` | Browser rendering and hydration. Keep the same version as react. |
 | `react` | runtime | `19.3.1` | `19.3.1` | UI runtime. Keep the same version as react-dom. |
 | `tailwindcss` | dev | `^4.3.3` | `4.3.5` | Utility-first CSS framework (v4). |
@@ -41,7 +41,7 @@ Node: `26.12.1` (.nvmrc).
 | Action | Version | Pinned to SHA | Workflows | Purpose |
 | --- | --- | --- | --- | --- |
 | `actions/checkout` | v7.0.1 | yes | ci.yml | Checks out the repository in CI. |
-| `actions/setup-node` | v7.1.0 | yes | ci.yml | Installs Node.js in CI (version from .nvmrc). |
+| `actions/setup-node` | v7.2.0 | yes | ci.yml | Installs Node.js in CI (version from .nvmrc). |
 
 ## Notes
 
