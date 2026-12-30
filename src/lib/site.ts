@@ -1,4 +1,5 @@
-/* Site identity. Shared Motchi standard (AGENTS.md, "Website standard"). */
+/* Site identity. Shared Motchi standard
+   (docs/agents/website-standard.md). */
 export const site = {
     name: "Lai Project",
     /** Production origin. laiproject.org redirects here. */
@@ -8,7 +9,8 @@ export const site = {
     locale: "en_CA",
 } as const;
 
-/* Site URLs and indexing. Shared Motchi standard (AGENTS.md, "Website standard").
+/* Site URLs and indexing. Shared Motchi standard
+   (docs/agents/website-standard.md).
 
    The production origin is set in site.url, so no environment variable is
    needed. SITE_URL (server-only, optional) overrides it, for example for
