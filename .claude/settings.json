@@ -70,7 +70,8 @@
             "Bash(*vercel env pull*)",
             "Bash(git push *--force*)",
             "Bash(git push -f*)",
-            "Bash(git push * -f*)"
+            "Bash(git push * -f*)",
+            "Bash(gh pr merge *)"
         ]
     },
     "attribution": {
