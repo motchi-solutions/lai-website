@@ -16,7 +16,7 @@
     },
     "dependencies": {
         "@vercel/analytics": "2.0.1",
-        "@vercel/oidc": "6.0.5",
+        "@vercel/oidc": "6.0.8",
         "googleapis": "^191.0.0",
         "hamburger-react": "^3.0.0",
         "next": "16.5.3",
