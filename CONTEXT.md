@@ -1,12 +1,18 @@
 # Project context: Lai website
 
-Read this with [AGENTS.md](AGENTS.md) before every task. This file holds the rules that apply only to this project.
+The shared rules are in [AGENTS.md](AGENTS.md). This file holds the rules that apply only to this project.
 
 ## Project
 
 - Beverage-catering website for Lai. Contact form with client and server validation, Cloudflare Turnstile, durable rate limiting, and keyless Google Sheets writes through Vercel OIDC.
 - Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, Vitest, Prettier. Node 26 (`.nvmrc`). Small offline service worker in `public/sw.js`.
 - Branch model: develop flow. `develop` deploys to Vercel Preview, `main` to Production.
+
+## Website standard
+
+The platform rules every Motchi website shares (hosting, SEO, analytics, forms, variable names):
+
+@docs/agents/website-standard.md
 
 ## Commands
 
