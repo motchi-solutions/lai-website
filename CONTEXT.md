@@ -1,12 +1,18 @@
 # Project context: Lai website
 
-Read this with [AGENTS.md](AGENTS.md) before every task. This file holds the rules that apply only to this project.
+The shared rules are in [AGENTS.md](AGENTS.md). This file holds the rules that apply only to this project.
 
 ## Project
 
 - Beverage-catering website for Lai. Contact form with client and server validation, Cloudflare Turnstile, durable rate limiting, and keyless Google Sheets writes through Vercel OIDC.
 - Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, Vitest, Prettier. Node 26 (`.nvmrc`). Small offline service worker in `public/sw.js`.
 - Branch model: develop flow. `develop` deploys to Vercel Preview, `main` to Production.
+
+## Website standard
+
+The platform rules every Motchi website shares (hosting, SEO, analytics, forms, variable names):
+
+@docs/agents/website-standard.md
 
 ## Commands
 
@@ -29,7 +35,7 @@ Read this with [AGENTS.md](AGENTS.md) before every task. This file holds the rul
 - Contact form settings are listed in [README.md](README.md). Local Google Sheets writes need a Vercel development OIDC token (`npx vercel env pull`). That is a network action, so ask first.
 - Images in `public/images` are supplied by Lai. Do not replace them with stock or generated images.
 - When a photo changes, give the new file a new name (for example `hero-drinks-v2.png`) and delete the old one. Next.js, Vercel and browsers cache optimized images by URL for hours, so a replacement under the same name keeps showing the old picture.
-- The footer credit links to Motchi with tracking tags: `https://www.motchi.ca/websites?utm_source=<client>&utm_medium=referral&utm_campaign=client-footer`. Keep this format if you change the footer.
+- The footer credit links to Motchi with tracking tags: `https://www.motchi.ca/websites?utm_source=lai&utm_medium=referral&utm_campaign=client-footer`. Keep this format if you change the footer.
 
 ## Design skills
 
